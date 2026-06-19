@@ -1,0 +1,11 @@
+amc_venv2/
+
+data/raw/
+data/processed/
+
+*.pkl
+*.npy
+
+__pycache__/
+*.pyc
+.vscode/

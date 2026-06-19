@@ -1,0 +1,77 @@
+# ============================================================
+# Automatic Modulation Classifier — Configuration File
+# ============================================================
+
+project:
+  name: "AMC_Classifier"
+  version: "1.0.0"
+  seed: 42
+
+# ── Dataset ──────────────────────────────────────────────────
+data:
+  raw_path: "data/raw/RML2016.10a_dict_optimized.pkl"
+  processed_dir: "data/processed"
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  snr_filter: 0          # set to e.g. 0 to train only on SNR >= 0 dB
+  normalize: true           # z-score normalization per channel
+
+# ── Model ────────────────────────────────────────────────────
+model:
+  name: "cnn_lstm"          # options: cnn_lstm | resnet
+  input_shape: [128, 2]     # (time_steps, IQ_channels)
+  num_classes: 11
+  dropout_rate: 0.5
+
+  # CNN-LSTM specific
+  cnn_lstm:
+    conv_filters: [64, 128, 128]
+    kernel_size: 3
+    lstm_units: [128, 64]
+    dense_units: [256, 128]
+
+  # ResNet specific
+  resnet:
+    num_blocks: 3
+    base_filters: 64
+    dense_units: [256]
+
+# ── Training ─────────────────────────────────────────────────
+training:
+  epochs: 100
+  batch_size: 512
+  learning_rate: 0.001
+  optimizer: "adam"
+  loss: "categorical_crossentropy"
+
+  # Callbacks
+  early_stopping:
+    patience: 10
+    monitor: "val_accuracy"
+    restore_best_weights: true
+
+  lr_scheduler:
+    factor: 0.5
+    patience: 7
+    min_lr: 0.00001
+
+  checkpoint:
+    filepath: "checkpoints/best_model.keras"
+    monitor: "val_accuracy"
+    save_best_only: true
+
+# ── Logging ──────────────────────────────────────────────────
+logging:
+  log_dir: "logs"
+  pipeline_log: "logs/pipeline.log"
+  training_log: "logs/training.log"
+  level: "INFO"
+
+# ── Results ──────────────────────────────────────────────────
+results:
+  plots_dir: "results/plots"
+  reports_dir: "results/reports"
+  save_confusion_matrix: true
+  save_snr_curve: true
+  save_training_curves: true

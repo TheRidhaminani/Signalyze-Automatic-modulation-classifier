@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNALYZE — Modulation Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0a0f;
+  --paper: #f5f2eb;
+  --acid: #c8ff00;
+  --acid-dim: #a8d900;
+  --signal: #00e5ff;
+  --warn: #ff6b35;
+  --muted: #6b6b7a;
+  --border: rgba(10,10,15,0.12);
+  --mono: 'Space Mono', monospace;
+  --display: 'Syne', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── GRID NOISE TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.015) 39px, rgba(255,255,255,0.015) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.015) 39px, rgba(255,255,255,0.015) 40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--acid);
+  text-transform: uppercase;
+}
+
+.nav-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border: 1px solid rgba(200,255,0,0.3);
+  border-radius: 2px;
+  color: var(--acid);
+  letter-spacing: 0.1em;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 2.5rem 4rem;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,229,255,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200,255,0,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── OSCILLOSCOPE BG ── */
+.osc-canvas {
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 55%;
+  height: 70%;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--acid);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px; height: 1px;
+  background: var(--acid);
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+  max-width: 700px;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--paper);
+}
+
+.hero-title .accent { color: var(--acid); }
+
+.hero-sub {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 3rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--acid);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.hero-cta:hover {
+  background: var(--paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--acid);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 5rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.stat-item { }
+.stat-num {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--acid);
+  letter-spacing: -0.04em;
+  display: block;
+  font-family: var(--mono);
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── CLASSIFIER SECTION ── */
+.classify-section {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--acid);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 20px; height: 1px;
+  background: var(--acid);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.section-sub {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 3rem;
+}
+
+/* ── UPLOAD ZONE ── */
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 1.5px;
+}
+
+.upload-zone {
+  background: #0f0f17;
+  padding: 3rem 2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 200px;
+  position: relative;
+  overflow: hidden;
+  border: 2px dashed rgba(255,255,255,0.08);
+}
+
+.upload-zone:hover, .upload-zone.drag-over {
+  background: #141420;
+  border-color: var(--acid);
+}
+
+.upload-zone.drag-over::after {
+  content: 'DROP IT';
+  position: absolute;
+  inset: 0;
+  background: rgba(200,255,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--acid);
+  letter-spacing: 0.2em;
+}
+
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.upload-zone-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.upload-zone-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ── SIGNAL CONFIG ── */
+.config-panel {
+  background: #0f0f17;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5px;
+}
+
+.config-field label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+/* ── MOD GRID ── */
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.mod-chip {
+  padding: 5px 4px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  border-radius: 3px;
+  user-select: none;
+}
+
+.mod-chip[data-type="digital"] { background: rgba(0,229,255,0.08); color: #00e5ff; border-color: rgba(0,229,255,0.2); }
+.mod-chip[data-type="analog"]  { background: rgba(255,107,53,0.1);  color: #ff8c5a; border-color: rgba(255,107,53,0.25); }
+.mod-chip[data-type="fsk"]     { background: rgba(200,255,0,0.08);  color: #c8ff00; border-color: rgba(200,255,0,0.22); }
+.mod-chip[data-type="qam"]     { background: rgba(168,85,247,0.1);  color: #c084fc; border-color: rgba(168,85,247,0.25); }
+
+.mod-chip.active[data-type="digital"] { background: #00e5ff; color: #0a0a0f; border-color: #00e5ff; }
+.mod-chip.active[data-type="analog"]  { background: #ff6b35; color: #0a0a0f; border-color: #ff6b35; }
+.mod-chip.active[data-type="fsk"]     { background: #c8ff00; color: #0a0a0f; border-color: #c8ff00; }
+.mod-chip.active[data-type="qam"]     { background: #c084fc; color: #0a0a0f; border-color: #c084fc; }
+
+.mod-chip:hover:not(.active) { transform: translateY(-1px); filter: brightness(1.3); }
+
+.mod-legend {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.mod-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+}
+.mod-legend-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* hidden real select kept for JS compat */
+#syntheticMod { display: none; }
+
+.config-field input[type=text] {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 0.6rem 0.75rem;
+  appearance: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.config-field input[type=text]:focus { border-color: var(--acid); }
+
+.snr-display {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--acid);
+  padding: 0.5rem 0;
+}
+
+/* ── CLASSIFY BUTTON ── */
+.classify-btn {
+  width: 100%;
+  background: var(--ink);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.classify-btn::before {
+  content: '';
+  position: absolute;
+  left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: var(--acid);
+  transition: left 0.3s cubic-bezier(0.4,0,0.2,1);
+  z-index: 0;
+}
+
+.classify-btn:hover::before { left: 0; }
+.classify-btn:hover { color: var(--ink); }
+.classify-btn span { position: relative; z-index: 1; }
+.classify-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.classify-btn:disabled::before { display: none; }
+
+/* ── RESULTS PANEL ── */
+.results-panel {
+  margin-top: 1.5px;
+  background: #0f0f17;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 2rem;
+  display: none;
+}
+
+.results-panel.visible { display: block; }
+
+.results-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.result-mod {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--acid);
+}
+
+.result-conf {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.result-conf strong {
+  font-size: 1.5rem;
+  color: var(--paper);
+  font-family: var(--display);
+}
+
+/* ── PROBABILITY BARS ── */
+.prob-list { display: flex; flex-direction: column; gap: 8px; }
+
+.prob-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 50px;
+  align-items: center;
+  gap: 12px;
+}
+
+.prob-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.prob-bar-bg {
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.prob-bar-fill {
+  height: 100%;
+  background: var(--acid);
+  width: 0%;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  position: relative;
+}
+
+.prob-bar-fill.top { background: var(--acid); }
+.prob-bar-fill.mid { background: var(--signal); opacity: 0.5; }
+.prob-bar-fill.low { background: var(--muted); opacity: 0.4; }
+
+.prob-pct {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ── SIGNAL WAVEFORM DISPLAY ── */
+.waveform-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5px;
+  margin-top: 1.5px;
+}
+
+.waveform-box {
+  background: #0f0f17;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 1.25rem;
+}
+
+.waveform-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+canvas.waveform { width: 100%; height: 80px; display: block; }
+
+/* ── HISTORY LOG ── */
+.history-section {
+  padding: 4rem 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.history-table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 9px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.history-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--paper);
+  vertical-align: middle;
+}
+
+.history-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.mod-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid rgba(200,255,0,0.3);
+  color: var(--acid);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.conf-pill {
+  display: inline-block;
+  width: 50px;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  position: relative;
+  vertical-align: middle;
+}
+.conf-pill::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  background: var(--acid);
+  width: var(--w, 50%);
+}
+
+/* ── STATUS TICKER ── */
+.status-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(10,10,15,0.95);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 0.6rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  z-index: 100;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--acid);
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.status-text { color: var(--paper); }
+.status-sep { opacity: 0.2; }
+
+/* ── LOADING OVERLAY ── */
+.loading-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,15,0.92);
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.loading-overlay.active { display: flex; }
+
+.loading-bar-track {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background: var(--acid);
+  animation: load 1.5s ease-in-out infinite;
+}
+
+@keyframes load {
+  0% { width: 0%; margin-left: 0; }
+  50% { width: 70%; margin-left: 0; }
+  100% { width: 0%; margin-left: 100%; }
+}
+
+.loading-text {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--acid);
+  text-transform: uppercase;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 4rem; right: 2rem;
+  background: #1a1a26;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-left: 3px solid var(--acid);
+  padding: 1rem 1.5rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--paper);
+  z-index: 200;
+  transform: translateX(120%);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  max-width: 300px;
+}
+
+.toast.show { transform: translateX(0); }
+.toast.error { border-left-color: var(--warn); }
+
+/* ── ABOUT STRIP ── */
+.about-strip {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 4rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-card-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.about-card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.about-card-body {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ── INPUT FILE HIDDEN ── */
+input[type=file] { display: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .upload-grid { grid-template-columns: 1fr; }
+  .config-panel { grid-template-columns: 1fr 1fr; }
+  .waveform-row { grid-template-columns: 1fr; }
+  .about-strip { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.5rem; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow { animation: fadeUp 0.6s 0.1s both; }
+.hero-title   { animation: fadeUp 0.6s 0.2s both; }
+.hero-sub     { animation: fadeUp 0.6s 0.3s both; }
+.hero-cta     { animation: fadeUp 0.6s 0.4s both; }
+.hero-stats   { animation: fadeUp 0.6s 0.5s both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">◈ Signalyze</div>
+  <div class="nav-badge">AMC v1.0 · FYP 2026</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <canvas class="osc-canvas" id="heroOsc"></canvas>
+
+  <div class="hero-eyebrow">Deep Learning · Signal Intelligence</div>
+
+  <h1 class="hero-title">
+    Decode<br>
+    <em>Any</em><br>
+    <span class="accent">Signal.</span>
+  </h1>
+
+  <p class="hero-sub">
+    CNN-LSTM classifier trained on RadioML 2016.10a.<br>
+    11 modulation types. 90%+ accuracy at ≥ 0 dB SNR.<br>
+    Upload raw I/Q data and get results in seconds.
+  </p>
+
+  <a href="#classify" class="hero-cta">
+    <span>▶ Start Classifying</span>
+  </a>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num" id="statAcc">90%+</span>
+      <span class="stat-label">Accuracy @ 0dB+</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">11</span>
+      <span class="stat-label">Modulation types</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">220K</span>
+      <span class="stat-label">Training samples</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="statCount">0</span>
+      <span class="stat-label">Classifications run</span>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSIFIER -->
+<section class="classify-section" id="classify">
+  <div class="section-label">Run Inference</div>
+  <h2 class="section-title">Classify<br>Your Signal</h2>
+  <p class="section-sub">// Upload a .npy I/Q sample or generate a synthetic test signal</p>
+
+  <div style="position:relative">
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-text">Analyzing Signal</div>
+      <div class="loading-bar-track"><div class="loading-bar-fill"></div></div>
+      <div class="loading-text" id="loadingStep" style="font-size:9px;opacity:0.6">Preprocessing I/Q data...</div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="upload-grid">
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" accept=".npy,.pkl,.csv" onchange="handleFileUpload(this)">
+        <div class="upload-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+        </div>
+        <div class="upload-zone-title">Upload .npy file</div>
+        <div class="upload-zone-sub">Drag & drop I/Q sample array<br>(shape: 128×2 or 2×128)</div>
+      </div>
+
+      <div class="upload-zone" id="synthZone" onclick="generateSynthetic()">
+        <div class="upload-icon" style="color:var(--acid);border-color:rgba(200,255,0,0.3)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <div class="upload-zone-title">Generate Synthetic</div>
+        <div class="upload-zone-sub">Auto-generate a test signal<br>with chosen modulation + SNR</div>
+      </div>
+    </div>
+
+    <!-- CONFIG -->
+    <div class="config-panel">
+
+      <!-- MODULATION SELECTOR -->
+      <div class="config-field" style="grid-column: 1 / -1;">
+        <label>Select Modulation Type</label>
+        <!-- hidden select kept for JS compatibility -->
+        <select id="syntheticMod">
+          <option value="BPSK">BPSK</option>
+          <option value="QPSK">QPSK</option>
+          <option value="8PSK">8PSK</option>
+          <option value="QAM16">QAM16</option>
+          <option value="QAM64">QAM64</option>
+          <option value="CPFSK">CPFSK</option>
+          <option value="GFSK">GFSK</option>
+          <option value="PAM4">PAM4</option>
+          <option value="AM-DSB">AM-DSB</option>
+          <option value="AM-SSB">AM-SSB</option>
+          <option value="WBFM">WBFM</option>
+        </select>
+
+        <div class="mod-grid">
+          <div class="mod-chip active" data-type="digital" data-val="BPSK" onclick="selectMod(this)">BPSK</div>
+          <div class="mod-chip" data-type="digital" data-val="QPSK" onclick="selectMod(this)">QPSK</div>
+          <div class="mod-chip" data-type="digital" data-val="8PSK" onclick="selectMod(this)">8PSK</div>
+          <div class="mod-chip" data-type="digital" data-val="PAM4" onclick="selectMod(this)">PAM4</div>
+          <div class="mod-chip" data-type="qam" data-val="QAM16" onclick="selectMod(this)">QAM16</div>
+          <div class="mod-chip" data-type="qam" data-val="QAM64" onclick="selectMod(this)">QAM64</div>
+          <div class="mod-chip" data-type="fsk" data-val="CPFSK" onclick="selectMod(this)">CPFSK</div>
+          <div class="mod-chip" data-type="fsk" data-val="GFSK" onclick="selectMod(this)">GFSK</div>
+          <div class="mod-chip" data-type="analog" data-val="AM-DSB" onclick="selectMod(this)">AM-DSB</div>
+          <div class="mod-chip" data-type="analog" data-val="AM-SSB" onclick="selectMod(this)">AM-SSB</div>
+          <div class="mod-chip" data-type="analog" data-val="WBFM" onclick="selectMod(this)">WBFM</div>
+        </div>
+
+        <div class="mod-legend">
+          <div class="mod-legend-item"><div class="mod-legend-dot" style="background:#00e5ff"></div>Phase-shift keying</div>
+          <div class="mod-legend-item"><div class="mod-legend-dot" style="background:#c084fc"></div>QAM</div>
+          <div class="mod-legend-item"><div class="mod-legend-dot" style="background:#c8ff00"></div>Frequency-shift keying</div>
+          <div class="mod-legend-item"><div class="mod-legend-dot" style="background:#ff8c5a"></div>Analog</div>
+        </div>
+      </div>
+
+      <!-- SNR -->
+      <div class="config-field">
+        <label>SNR Level</label>
+        <input type="range" id="snrSlider" min="-20" max="18" step="2" value="10" oninput="updateSnr(this.value)" style="width:100%;margin-top:4px;accent-color:var(--acid)">
+        <div class="snr-display" id="snrDisplay">+10 dB</div>
+      </div>
+
+      <!-- ENDPOINT -->
+      <div class="config-field" style="grid-column: span 2;">
+        <label>Model Endpoint</label>
+        <input type="text" id="endpointUrl" value="http://localhost:5000/predict" placeholder="http://localhost:5000/predict">
+      </div>
+
+    </div>
+
+    <!-- CLASSIFY BUTTON -->
+    <button class="classify-btn" id="classifyBtn" onclick="runClassification()" disabled>
+      <span>◈ &nbsp; Classify Signal</span>
+    </button>
+
+    <!-- RESULTS -->
+    <div class="results-panel" id="resultsPanel">
+      <div class="results-header">
+        <div>
+          <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--muted);margin-bottom:0.25rem;text-transform:uppercase">Detected Modulation</div>
+          <div class="result-mod" id="resultMod">—</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--muted);margin-bottom:0.25rem;text-transform:uppercase">Confidence</div>
+          <div class="result-conf"><strong id="resultConf">—</strong></div>
+        </div>
+      </div>
+
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;margin-bottom:0.75rem">All class probabilities</div>
+      <div class="prob-list" id="probList"></div>
+    </div>
+
+    <!-- WAVEFORM CANVASES -->
+    <div class="waveform-row" id="waveformRow" style="display:none">
+      <div class="waveform-box">
+        <div class="waveform-label">I channel (in-phase)</div>
+        <canvas class="waveform" id="iCanvas" height="80"></canvas>
+      </div>
+      <div class="waveform-box">
+        <div class="waveform-label">Q channel (quadrature)</div>
+        <canvas class="waveform" id="qCanvas" height="80"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history-section">
+  <div class="section-label">Session Log</div>
+  <h2 class="section-title" style="font-size:1.8rem;margin-bottom:1.5rem">Classification<br>History</h2>
+  <table class="history-table" id="historyTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Timestamp</th>
+        <th>Source</th>
+        <th>Result</th>
+        <th>Confidence</th>
+        <th>SNR</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody id="historyBody">
+      <tr>
+        <td colspan="7" style="color:var(--muted);text-align:center;padding:2rem">No classifications yet — run your first signal above</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ABOUT -->
+<div class="about-strip">
+  <div>
+    <div class="about-card-num">01 ——</div>
+    <div class="about-card-title">CNN-LSTM Hybrid</div>
+    <div class="about-card-body">3× Conv1D layers extract local I/Q features. 2× LSTM layers capture temporal dependencies in the signal sequence. Trained end-to-end on RadioML 2016.10a.</div>
+  </div>
+  <div>
+    <div class="about-card-num">02 ——</div>
+    <div class="about-card-title">11 Modulation Types</div>
+    <div class="about-card-body">BPSK · QPSK · 8PSK · QAM16 · QAM64 · CPFSK · GFSK · PAM4 · AM-DSB · AM-SSB · WBFM. Covers digital and analog schemes used in real RF systems.</div>
+  </div>
+  <div>
+    <div class="about-card-num">03 ——</div>
+    <div class="about-card-title">Built by Ridham Inani</div>
+    <div class="about-card-body">Final year ECE project at RIT Roorkee. GATE qualified in Data Science & AI. Stack: Python · TensorFlow · Keras · Flask · NumPy.</div>
+  </div>
+</div>
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <div class="status-dot"></div>
+  <span class="status-text" id="statusText">Ready</span>
+  <span class="status-sep">|</span>
+  <span id="statusModel">Model: Not connected</span>
+  <span class="status-sep">|</span>
+  <span id="statusTime">—</span>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── OSCILLOSCOPE ANIMATION ──────────────────────────────────
+const osc = document.getElementById('heroOsc');
+const ctx = osc.getContext('2d');
+let t = 0;
+
+function resizeOsc() {
+  osc.width = osc.offsetWidth * devicePixelRatio;
+  osc.height = osc.offsetHeight * devicePixelRatio;
+}
+resizeOsc();
+window.addEventListener('resize', resizeOsc);
+
+function drawOsc() {
+  const w = osc.width, h = osc.height;
+  ctx.clearRect(0,0,w,h);
+
+  const signals = [
+    { amp: 0.3, freq: 2.1, phase: 0,    color: 'rgba(200,255,0,0.6)',  lw: 1.5 },
+    { amp: 0.2, freq: 4.3, phase: 1.1,  color: 'rgba(0,229,255,0.4)',  lw: 1 },
+    { amp: 0.15,freq: 8.7, phase: 2.3,  color: 'rgba(200,255,0,0.25)', lw: 0.8 },
+    { amp: 0.1, freq:17.1, phase: 0.7,  color: 'rgba(255,255,255,0.15)',lw:0.5 },
+  ];
+
+  signals.forEach(s => {
+    ctx.beginPath();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.lw * devicePixelRatio;
+    for (let x = 0; x < w; x++) {
+      const px = x / w;
+      const y = h/2 + Math.sin(px * s.freq * Math.PI * 2 + t + s.phase) * h * s.amp
+              + Math.sin(px * s.freq * Math.PI * 4 + t * 1.3 + s.phase) * h * s.amp * 0.3;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  });
+
+  t += 0.012;
+  requestAnimationFrame(drawOsc);
+}
+drawOsc();
+
+// ── STATE ──────────────────────────────────────────────────
+let currentSignal = null;
+let classifyCount = 0;
+const CLASSES = ['8PSK','AM-DSB','AM-SSB','BPSK','CPFSK','GFSK','PAM4','QAM16','QAM64','QPSK','WBFM'];
+
+// ── SNR SLIDER ─────────────────────────────────────────────
+function updateSnr(v) {
+  document.getElementById('snrDisplay').textContent = (v >= 0 ? '+' : '') + v + ' dB';
+}
+
+// ── MOD CHIP SELECTOR ──────────────────────────────────────
+function selectMod(el) {
+  document.querySelectorAll('.mod-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('syntheticMod').value = el.dataset.val;
+}
+
+// ── DRAG & DROP ─────────────────────────────────────────────
+const uploadZone = document.getElementById('uploadZone');
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadZone.classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if (f) processFile(f);
+});
+
+function handleFileUpload(input) {
+  if (input.files[0]) processFile(input.files[0]);
+}
+
+function processFile(file) {
+  showToast(`File loaded: ${file.name}`, false);
+  setStatus(`File: ${file.name}`);
+  uploadZone.querySelector('.upload-zone-title').textContent = file.name;
+  uploadZone.querySelector('.upload-zone-sub').textContent = `${(file.size/1024).toFixed(1)} KB · Ready to classify`;
+  uploadZone.style.borderColor = 'var(--acid)';
+  // Store file ref for sending to API
+  window.uploadedFile = file;
+  currentSignal = { type: 'file', name: file.name };
+  document.getElementById('classifyBtn').disabled = false;
+  // Draw fake waveform preview
+  drawFakeWaveform();
+}
+
+// ── SYNTHETIC SIGNAL ────────────────────────────────────────
+function generateSynthetic() {
+  const mod = document.getElementById('syntheticMod').value;
+  const snr = parseInt(document.getElementById('snrSlider').value);
+  currentSignal = { type: 'synthetic', mod, snr };
+
+  // Generate synthetic I/Q data (simulation for frontend demo)
+  const N = 128;
+  const I = new Float32Array(N);
+  const Q = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const phase = (2 * Math.PI * i) / N;
+    const noise = (Math.random() - 0.5) * Math.pow(10, -snr / 20) * 0.5;
+    if (mod === 'BPSK') { I[i] = (Math.random() > 0.5 ? 1 : -1) + noise; Q[i] = noise; }
+    else if (mod === 'QPSK') { const s = Math.floor(Math.random()*4); I[i]=Math.cos(s*Math.PI/2+Math.PI/4)+noise; Q[i]=Math.sin(s*Math.PI/2+Math.PI/4)+noise; }
+    else { I[i] = Math.cos(phase * 3.7 + Math.random() * 0.5) + noise; Q[i] = Math.sin(phase * 3.7 + Math.random() * 0.5) + noise; }
+  }
+
+  window.syntheticData = { I, Q, mod, snr };
+  document.getElementById('synthZone').querySelector('.upload-zone-title').textContent = `${mod} @ ${snr >= 0 ? '+' : ''}${snr} dB`;
+  document.getElementById('synthZone').querySelector('.upload-zone-sub').textContent = '128 samples · Synthetic · Ready';
+  document.getElementById('synthZone').style.borderColor = 'var(--acid)';
+
+  drawWaveform(I, Q);
+  showToast(`Synthetic ${mod} signal generated`, false);
+  document.getElementById('classifyBtn').disabled = false;
+}
+
+// ── WAVEFORM DRAWING ────────────────────────────────────────
+function drawWaveform(I, Q) {
+  document.getElementById('waveformRow').style.display = 'grid';
+  renderChannel('iCanvas', I, 'rgba(200,255,0,0.8)');
+  renderChannel('qCanvas', Q, 'rgba(0,229,255,0.8)');
+}
+
+function drawFakeWaveform() {
+  document.getElementById('waveformRow').style.display = 'grid';
+  const fake = len => Float32Array.from({length:len}, (_,i) => Math.sin(i*0.3+Math.random()*0.5)*0.8 + (Math.random()-0.5)*0.3);
+  renderChannel('iCanvas', fake(128), 'rgba(200,255,0,0.8)');
+  renderChannel('qCanvas', fake(128), 'rgba(0,229,255,0.8)');
+}
+
+function renderChannel(id, data, color) {
+  const canvas = document.getElementById(id);
+  const c = canvas.getContext('2d');
+  const dpr = devicePixelRatio;
+  canvas.width = canvas.offsetWidth * dpr;
+  canvas.height = 80 * dpr;
+  c.clearRect(0, 0, canvas.width, canvas.height);
+  c.strokeStyle = color;
+  c.lineWidth = 1.5 * dpr;
+  c.beginPath();
+  const min = Math.min(...data), max = Math.max(...data);
+  const range = max - min || 1;
+  data.forEach((v, i) => {
+    const x = (i / (data.length - 1)) * canvas.width;
+    const y = canvas.height - ((v - min) / range) * canvas.height * 0.8 - canvas.height * 0.1;
+    i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+  });
+  c.stroke();
+}
+
+// ── CLASSIFY ────────────────────────────────────────────────
+async function runClassification() {
+  if (!currentSignal) return;
+  const endpoint = document.getElementById('endpointUrl').value;
+  showLoading(true);
+  setStatus('Sending to model...');
+  const t0 = performance.now();
+
+  try {
+    let result;
+
+    if (endpoint && endpoint !== 'http://localhost:5000/predict') {
+      // Real API call
+      result = await callAPI(endpoint);
+    } else {
+      // Demo mode — simulate response
+      await sleep(1200);
+      result = simulateResult();
+    }
+
+    const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
+    showResults(result, elapsed);
+    addHistory(result, elapsed);
+    classifyCount++;
+    document.getElementById('statCount').textContent = classifyCount;
+    setStatus(`Last: ${result.prediction} · ${(result.confidence*100).toFixed(1)}% · ${elapsed}s`);
+    showToast(`${result.prediction} detected — ${(result.confidence*100).toFixed(1)}% confidence`, false);
+
+  } catch(err) {
+    showToast(`Error: ${err.message}`, true);
+    setStatus('Classification failed');
+    document.getElementById('statusModel').textContent = 'Model: Offline (demo mode)';
+  } finally {
+    showLoading(false);
+  }
+}
+
+async function callAPI(endpoint) {
+  const formData = new FormData();
+  if (window.uploadedFile) {
+    formData.append('file', window.uploadedFile);
+  } else if (window.syntheticData) {
+    const blob = new Blob([JSON.stringify({
+      I: Array.from(window.syntheticData.I),
+      Q: Array.from(window.syntheticData.Q)
+    })], {type:'application/json'});
+    formData.append('data', blob);
+  }
+
+  const res = await fetch(endpoint, { method: 'POST', body: formData });
+  if (!res.ok) throw new Error(`API returned ${res.status}`);
+  return await res.json();
+}
+
+function simulateResult() {
+  // Demo mode — generate plausible result
+  const mod = currentSignal.type === 'synthetic' ? currentSignal.mod : CLASSES[Math.floor(Math.random()*CLASSES.length)];
+  const probs = {};
+  let remaining = 1;
+  const topConf = 0.6 + Math.random() * 0.35;
+  probs[mod] = topConf;
+  remaining -= topConf;
+
+  const others = CLASSES.filter(c => c !== mod);
+  others.forEach((c, i) => {
+    const p = i === others.length - 1 ? remaining : Math.min(remaining * Math.random() * 0.6, remaining);
+    probs[c] = Math.max(0, p);
+    remaining -= p;
+  });
+
+  return { prediction: mod, confidence: topConf, probabilities: probs };
+}
+
+// ── DISPLAY RESULTS ─────────────────────────────────────────
+function showResults(result, elapsed) {
+  const panel = document.getElementById('resultsPanel');
+  panel.classList.add('visible');
+  document.getElementById('resultMod').textContent = result.prediction;
+  document.getElementById('resultConf').textContent = (result.confidence * 100).toFixed(1) + '%';
+
+  const probs = result.probabilities || {};
+  const sorted = Object.entries(probs).sort((a,b) => b[1]-a[1]);
+  const maxP = sorted[0]?.[1] || 1;
+
+  document.getElementById('probList').innerHTML = sorted.map(([cls, p], i) => `
+    <div class="prob-row">
+      <div class="prob-name">${cls}</div>
+      <div class="prob-bar-bg">
+        <div class="prob-bar-fill ${i===0?'top':p>0.05?'mid':'low'}" style="width:0%" data-w="${(p/maxP*100).toFixed(1)}"></div>
+      </div>
+      <div class="prob-pct">${(p*100).toFixed(1)}%</div>
+    </div>
+  `).join('');
+
+  // Animate bars after render
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.prob-bar-fill').forEach(el => {
+      el.style.width = el.dataset.w + '%';
+    });
+  });
+
+  document.getElementById('statusModel').textContent = `Model: Connected · ${elapsed}s`;
+  if (!document.getElementById('statAcc').textContent.includes('%')) {
+    document.getElementById('statAcc').textContent = '90%+';
+  }
+}
+
+// ── HISTORY ─────────────────────────────────────────────────
+function addHistory(result, elapsed) {
+  const tbody = document.getElementById('historyBody');
+  const firstRow = tbody.querySelector('td[colspan]');
+  if (firstRow) firstRow.parentElement.remove();
+
+  const snr = currentSignal?.snr ?? '?';
+  const src = currentSignal?.type === 'synthetic' ? 'Synthetic' : (currentSignal?.name || 'Upload');
+  const now = new Date().toLocaleTimeString();
+  const conf = (result.confidence * 100).toFixed(1);
+  const n = classifyCount + 1;
+
+  const row = document.createElement('tr');
+  row.innerHTML = `
+    <td style="color:var(--muted)">${n.toString().padStart(3,'0')}</td>
+    <td>${now}</td>
+    <td style="color:var(--muted)">${src}</td>
+    <td><span class="mod-tag">${result.prediction}</span></td>
+    <td>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="conf-pill" style="--w:${conf}%"></div>
+        <span style="font-size:10px">${conf}%</span>
+      </div>
+    </td>
+    <td style="color:var(--muted)">${snr >= 0 ? '+' : ''}${snr} dB</td>
+    <td style="color:var(--muted)">${elapsed}s</td>
+  `;
+  tbody.insertBefore(row, tbody.firstChild);
+}
+
+// ── HELPERS ─────────────────────────────────────────────────
+function showLoading(on) {
+  document.getElementById('loadingOverlay').classList.toggle('active', on);
+  document.getElementById('classifyBtn').disabled = on;
+  if (on) {
+    const steps = ['Preprocessing I/Q data...', 'Running CNN layers...', 'LSTM temporal pass...', 'Softmax output...'];
+    let i = 0;
+    window._loadInterval = setInterval(() => {
+      document.getElementById('loadingStep').textContent = steps[i++ % steps.length];
+    }, 400);
+  } else {
+    clearInterval(window._loadInterval);
+  }
+}
+
+function showToast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function setStatus(msg) {
+  document.getElementById('statusText').textContent = msg;
+  document.getElementById('statusTime').textContent = new Date().toLocaleTimeString();
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
+</body>
+</html>

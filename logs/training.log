@@ -1,0 +1,129 @@
+2026-05-28 14:41:55 | INFO     | amc.training | ============================================================
+2026-05-28 14:41:55 | INFO     | amc.training | Starting training ...
+2026-05-28 14:41:55 | INFO     | amc.training |   Epochs:      100
+2026-05-28 14:41:55 | INFO     | amc.training |   Batch size:  256
+2026-05-28 14:41:55 | INFO     | amc.training |   LR:          0.001
+2026-05-28 14:41:55 | INFO     | amc.training |   Train size:  154000
+2026-05-28 14:41:55 | INFO     | amc.training |   Val size:    33000
+2026-05-28 14:41:55 | INFO     | amc.training | ============================================================
+2026-05-28 14:41:55 | INFO     | amc.training | ModelCheckpoint → checkpoints/best_model.keras
+2026-05-28 14:41:55 | INFO     | amc.training | EarlyStopping: patience=15
+2026-05-28 14:41:55 | INFO     | amc.training | ReduceLROnPlateau: factor=0.5, patience=7
+2026-05-28 14:44:39 | INFO     | amc.training | Epoch    1 | loss: 1.5957 | acc: 0.4065 | val_loss: 1.5931 | val_acc: 0.4363 | lr: 0.001000
+2026-05-28 14:50:03 | INFO     | amc.training | Epoch    2 | loss: 1.3007 | acc: 0.4963 | val_loss: 1.8956 | val_acc: 0.4028 | lr: 0.001000
+2026-05-28 14:59:55 | INFO     | amc.training | Epoch    3 | loss: 1.2705 | acc: 0.5083 | val_loss: 2.1129 | val_acc: 0.4031 | lr: 0.001000
+2026-05-28 15:02:35 | INFO     | amc.training | Epoch    4 | loss: 1.2437 | acc: 0.5262 | val_loss: 1.8638 | val_acc: 0.3991 | lr: 0.001000
+2026-05-28 15:04:50 | INFO     | amc.training | Epoch    5 | loss: 1.2190 | acc: 0.5389 | val_loss: 1.8074 | val_acc: 0.4298 | lr: 0.001000
+2026-05-28 15:07:04 | INFO     | amc.training | Epoch    6 | loss: 1.1962 | acc: 0.5497 | val_loss: 1.7400 | val_acc: 0.4231 | lr: 0.001000
+2026-05-28 15:09:23 | INFO     | amc.training | Epoch    7 | loss: 1.1812 | acc: 0.5544 | val_loss: 1.3908 | val_acc: 0.4925 | lr: 0.001000
+2026-05-28 15:11:33 | INFO     | amc.training | Epoch    8 | loss: 1.1742 | acc: 0.5561 | val_loss: 1.5923 | val_acc: 0.4555 | lr: 0.001000
+2026-05-28 15:13:43 | INFO     | amc.training | Epoch    9 | loss: 1.1663 | acc: 0.5596 | val_loss: 1.5163 | val_acc: 0.4662 | lr: 0.001000
+2026-05-28 15:15:52 | INFO     | amc.training | Epoch   10 | loss: 1.1612 | acc: 0.5612 | val_loss: 1.4761 | val_acc: 0.4778 | lr: 0.001000
+2026-05-28 15:18:00 | INFO     | amc.training | Epoch   11 | loss: 1.1575 | acc: 0.5617 | val_loss: 1.4197 | val_acc: 0.4703 | lr: 0.001000
+2026-05-28 15:20:09 | INFO     | amc.training | Epoch   12 | loss: 1.1550 | acc: 0.5633 | val_loss: 1.3713 | val_acc: 0.4960 | lr: 0.001000
+2026-05-28 15:22:19 | INFO     | amc.training | Epoch   13 | loss: 1.1482 | acc: 0.5646 | val_loss: 1.3585 | val_acc: 0.4952 | lr: 0.001000
+2026-05-28 15:24:29 | INFO     | amc.training | Epoch   14 | loss: 1.1442 | acc: 0.5658 | val_loss: 1.2461 | val_acc: 0.5347 | lr: 0.001000
+2026-05-28 15:26:39 | INFO     | amc.training | Epoch   15 | loss: 1.1440 | acc: 0.5673 | val_loss: 1.2836 | val_acc: 0.5172 | lr: 0.001000
+2026-05-28 15:28:47 | INFO     | amc.training | Epoch   16 | loss: 1.1389 | acc: 0.5690 | val_loss: 1.2441 | val_acc: 0.5219 | lr: 0.001000
+2026-05-28 15:30:56 | INFO     | amc.training | Epoch   17 | loss: 1.1394 | acc: 0.5692 | val_loss: 1.2766 | val_acc: 0.5177 | lr: 0.001000
+2026-05-28 15:33:05 | INFO     | amc.training | Epoch   18 | loss: 1.1358 | acc: 0.5698 | val_loss: 1.2841 | val_acc: 0.5162 | lr: 0.001000
+2026-05-28 15:35:12 | INFO     | amc.training | Epoch   19 | loss: 1.1317 | acc: 0.5721 | val_loss: 1.2589 | val_acc: 0.5286 | lr: 0.001000
+2026-05-28 15:37:20 | INFO     | amc.training | Epoch   20 | loss: 1.1292 | acc: 0.5724 | val_loss: 1.2323 | val_acc: 0.5302 | lr: 0.001000
+2026-05-28 15:39:28 | INFO     | amc.training | Epoch   21 | loss: 1.1287 | acc: 0.5715 | val_loss: 1.3212 | val_acc: 0.5106 | lr: 0.001000
+2026-05-28 15:41:36 | INFO     | amc.training | Epoch   22 | loss: 1.1270 | acc: 0.5742 | val_loss: 1.2280 | val_acc: 0.5389 | lr: 0.001000
+2026-05-28 15:43:44 | INFO     | amc.training | Epoch   23 | loss: 1.1252 | acc: 0.5748 | val_loss: 1.2605 | val_acc: 0.5288 | lr: 0.001000
+2026-05-28 15:45:51 | INFO     | amc.training | Epoch   24 | loss: 1.1215 | acc: 0.5747 | val_loss: 1.2724 | val_acc: 0.5263 | lr: 0.001000
+2026-05-28 15:47:58 | INFO     | amc.training | Epoch   25 | loss: 1.1199 | acc: 0.5753 | val_loss: 1.2218 | val_acc: 0.5426 | lr: 0.001000
+2026-05-28 15:50:06 | INFO     | amc.training | Epoch   26 | loss: 1.1190 | acc: 0.5754 | val_loss: 1.2501 | val_acc: 0.5324 | lr: 0.001000
+2026-05-28 15:52:14 | INFO     | amc.training | Epoch   27 | loss: 1.1170 | acc: 0.5772 | val_loss: 1.2183 | val_acc: 0.5455 | lr: 0.001000
+2026-05-28 15:54:21 | INFO     | amc.training | Epoch   28 | loss: 1.1158 | acc: 0.5785 | val_loss: 1.2263 | val_acc: 0.5384 | lr: 0.001000
+2026-05-28 15:56:27 | INFO     | amc.training | Epoch   29 | loss: 1.1139 | acc: 0.5789 | val_loss: 1.2559 | val_acc: 0.5306 | lr: 0.001000
+2026-05-28 15:58:33 | INFO     | amc.training | Epoch   30 | loss: 1.1138 | acc: 0.5784 | val_loss: 1.1950 | val_acc: 0.5544 | lr: 0.001000
+2026-05-28 16:00:39 | INFO     | amc.training | Epoch   31 | loss: 1.1128 | acc: 0.5782 | val_loss: 1.2259 | val_acc: 0.5432 | lr: 0.001000
+2026-05-28 16:02:44 | INFO     | amc.training | Epoch   32 | loss: 1.1109 | acc: 0.5804 | val_loss: 1.2323 | val_acc: 0.5408 | lr: 0.001000
+2026-05-28 16:04:51 | INFO     | amc.training | Epoch   33 | loss: 1.1109 | acc: 0.5794 | val_loss: 1.2043 | val_acc: 0.5474 | lr: 0.001000
+2026-05-28 16:06:57 | INFO     | amc.training | Epoch   34 | loss: 1.1088 | acc: 0.5808 | val_loss: 1.2333 | val_acc: 0.5404 | lr: 0.001000
+2026-05-28 16:09:02 | INFO     | amc.training | Epoch   35 | loss: 1.1066 | acc: 0.5824 | val_loss: 1.2198 | val_acc: 0.5408 | lr: 0.001000
+2026-05-28 16:11:07 | INFO     | amc.training | Epoch   36 | loss: 1.1065 | acc: 0.5818 | val_loss: 1.2410 | val_acc: 0.5323 | lr: 0.001000
+2026-05-28 16:13:11 | INFO     | amc.training | Epoch   37 | loss: 1.1052 | acc: 0.5832 | val_loss: 1.2061 | val_acc: 0.5424 | lr: 0.000500
+2026-05-28 16:15:16 | INFO     | amc.training | Epoch   38 | loss: 1.0929 | acc: 0.5880 | val_loss: 1.2495 | val_acc: 0.5312 | lr: 0.000500
+2026-05-28 16:17:20 | INFO     | amc.training | Epoch   39 | loss: 1.0884 | acc: 0.5900 | val_loss: 1.2223 | val_acc: 0.5426 | lr: 0.000500
+2026-05-28 16:19:25 | INFO     | amc.training | Epoch   40 | loss: 1.0847 | acc: 0.5926 | val_loss: 1.2287 | val_acc: 0.5354 | lr: 0.000500
+2026-05-28 16:21:29 | INFO     | amc.training | Epoch   41 | loss: 1.0842 | acc: 0.5924 | val_loss: 1.2485 | val_acc: 0.5316 | lr: 0.000500
+2026-05-28 16:23:34 | INFO     | amc.training | Epoch   42 | loss: 1.0831 | acc: 0.5937 | val_loss: 1.2432 | val_acc: 0.5363 | lr: 0.000500
+2026-05-28 16:25:38 | INFO     | amc.training | Epoch   43 | loss: 1.0800 | acc: 0.5963 | val_loss: 1.3224 | val_acc: 0.5283 | lr: 0.000500
+2026-05-28 16:27:43 | INFO     | amc.training | Epoch   44 | loss: 1.0789 | acc: 0.5985 | val_loss: 1.2449 | val_acc: 0.5359 | lr: 0.000250
+2026-05-28 16:29:47 | INFO     | amc.training | Epoch   45 | loss: 1.0713 | acc: 0.6031 | val_loss: 1.2524 | val_acc: 0.5386 | lr: 0.000250
+2026-05-28 16:29:47 | INFO     | amc.training | Training complete. Best val_accuracy: 0.5544
+2026-05-29 22:27:49 | INFO     | amc.training | ============================================================
+2026-05-29 22:27:49 | INFO     | amc.training | Starting training ...
+2026-05-29 22:27:49 | INFO     | amc.training |   Epochs:      100
+2026-05-29 22:27:49 | INFO     | amc.training |   Batch size:  512
+2026-05-29 22:27:49 | INFO     | amc.training |   LR:          0.001
+2026-05-29 22:27:49 | INFO     | amc.training |   Train size:  77000
+2026-05-29 22:27:49 | INFO     | amc.training |   Val size:    16500
+2026-05-29 22:27:49 | INFO     | amc.training | ============================================================
+2026-05-29 22:27:49 | INFO     | amc.training | ModelCheckpoint → checkpoints/best_model.keras
+2026-05-29 22:27:49 | INFO     | amc.training | EarlyStopping: patience=10
+2026-05-29 22:27:49 | INFO     | amc.training | ReduceLROnPlateau: factor=0.5, patience=7
+2026-05-29 22:29:01 | INFO     | amc.training | Epoch    1 | loss: 1.1376 | acc: 0.5508 | val_loss: 4.4500 | val_acc: 0.0909 | lr: 0.001000
+2026-05-29 22:29:55 | INFO     | amc.training | Epoch    2 | loss: 0.5662 | acc: 0.7113 | val_loss: 5.1060 | val_acc: 0.1525 | lr: 0.001000
+2026-05-29 22:31:43 | INFO     | amc.training | Epoch    3 | loss: 0.5171 | acc: 0.7282 | val_loss: 3.5542 | val_acc: 0.3400 | lr: 0.001000
+2026-05-29 22:32:37 | INFO     | amc.training | Epoch    4 | loss: 0.4814 | acc: 0.7557 | val_loss: 2.5519 | val_acc: 0.4814 | lr: 0.001000
+2026-05-29 22:33:30 | INFO     | amc.training | Epoch    5 | loss: 0.4545 | acc: 0.7759 | val_loss: 2.5167 | val_acc: 0.5240 | lr: 0.001000
+2026-05-29 22:34:24 | INFO     | amc.training | Epoch    6 | loss: 0.4235 | acc: 0.7935 | val_loss: 2.3361 | val_acc: 0.5320 | lr: 0.001000
+2026-05-29 22:35:16 | INFO     | amc.training | Epoch    7 | loss: 0.3989 | acc: 0.8033 | val_loss: 2.2133 | val_acc: 0.5777 | lr: 0.001000
+2026-05-29 22:36:12 | INFO     | amc.training | Epoch    8 | loss: 0.3703 | acc: 0.8169 | val_loss: 2.3023 | val_acc: 0.5740 | lr: 0.001000
+2026-05-29 22:37:09 | INFO     | amc.training | Epoch    9 | loss: 0.3486 | acc: 0.8250 | val_loss: 1.9217 | val_acc: 0.5967 | lr: 0.001000
+2026-05-29 22:38:03 | INFO     | amc.training | Epoch   10 | loss: 0.3434 | acc: 0.8266 | val_loss: 1.9264 | val_acc: 0.6130 | lr: 0.001000
+2026-05-29 22:39:49 | INFO     | amc.training | Epoch   11 | loss: 0.3318 | acc: 0.8312 | val_loss: 1.9120 | val_acc: 0.6081 | lr: 0.001000
+2026-05-29 22:41:48 | INFO     | amc.training | Epoch   12 | loss: 0.3264 | acc: 0.8322 | val_loss: 2.0074 | val_acc: 0.6041 | lr: 0.001000
+2026-05-29 22:43:47 | INFO     | amc.training | Epoch   13 | loss: 0.3195 | acc: 0.8354 | val_loss: 1.6758 | val_acc: 0.6258 | lr: 0.001000
+2026-05-29 22:45:46 | INFO     | amc.training | Epoch   14 | loss: 0.3195 | acc: 0.8358 | val_loss: 1.8550 | val_acc: 0.6148 | lr: 0.001000
+2026-05-29 22:46:44 | INFO     | amc.training | Epoch   15 | loss: 0.3140 | acc: 0.8394 | val_loss: 1.5901 | val_acc: 0.6120 | lr: 0.001000
+2026-05-29 22:47:40 | INFO     | amc.training | Epoch   16 | loss: 0.3179 | acc: 0.8376 | val_loss: 1.5393 | val_acc: 0.6519 | lr: 0.001000
+2026-05-29 22:48:33 | INFO     | amc.training | Epoch   17 | loss: 0.3128 | acc: 0.8386 | val_loss: 1.7013 | val_acc: 0.6305 | lr: 0.001000
+2026-05-29 22:49:26 | INFO     | amc.training | Epoch   18 | loss: 0.3048 | acc: 0.8441 | val_loss: 1.6512 | val_acc: 0.6408 | lr: 0.001000
+2026-05-29 22:50:19 | INFO     | amc.training | Epoch   19 | loss: 0.3033 | acc: 0.8453 | val_loss: 1.9060 | val_acc: 0.6436 | lr: 0.001000
+2026-05-29 22:51:13 | INFO     | amc.training | Epoch   20 | loss: 0.3004 | acc: 0.8484 | val_loss: 1.5787 | val_acc: 0.6804 | lr: 0.001000
+2026-05-29 22:52:06 | INFO     | amc.training | Epoch   21 | loss: 0.2965 | acc: 0.8523 | val_loss: 1.6000 | val_acc: 0.6681 | lr: 0.001000
+2026-05-29 22:53:02 | INFO     | amc.training | Epoch   22 | loss: 0.2932 | acc: 0.8560 | val_loss: 1.8121 | val_acc: 0.6759 | lr: 0.001000
+2026-05-29 22:53:57 | INFO     | amc.training | Epoch   23 | loss: 0.2849 | acc: 0.8650 | val_loss: 1.2077 | val_acc: 0.7292 | lr: 0.001000
+2026-05-29 22:54:50 | INFO     | amc.training | Epoch   24 | loss: 0.2824 | acc: 0.8699 | val_loss: 1.3369 | val_acc: 0.7074 | lr: 0.001000
+2026-05-29 22:55:43 | INFO     | amc.training | Epoch   25 | loss: 0.2692 | acc: 0.8770 | val_loss: 1.3359 | val_acc: 0.7313 | lr: 0.001000
+2026-05-29 22:56:38 | INFO     | amc.training | Epoch   26 | loss: 0.2690 | acc: 0.8792 | val_loss: 0.8042 | val_acc: 0.7815 | lr: 0.001000
+2026-05-29 22:57:32 | INFO     | amc.training | Epoch   27 | loss: 0.2646 | acc: 0.8835 | val_loss: 0.7815 | val_acc: 0.7738 | lr: 0.001000
+2026-05-29 22:58:26 | INFO     | amc.training | Epoch   28 | loss: 0.2577 | acc: 0.8866 | val_loss: 0.6531 | val_acc: 0.7990 | lr: 0.001000
+2026-05-29 22:59:19 | INFO     | amc.training | Epoch   29 | loss: 0.2547 | acc: 0.8888 | val_loss: 0.5935 | val_acc: 0.8045 | lr: 0.001000
+2026-05-29 23:00:13 | INFO     | amc.training | Epoch   30 | loss: 0.2495 | acc: 0.8910 | val_loss: 0.7019 | val_acc: 0.7825 | lr: 0.001000
+2026-05-29 23:01:07 | INFO     | amc.training | Epoch   31 | loss: 0.2563 | acc: 0.8882 | val_loss: 0.7937 | val_acc: 0.7703 | lr: 0.001000
+2026-05-29 23:02:30 | INFO     | amc.training | Epoch   32 | loss: 0.2469 | acc: 0.8924 | val_loss: 0.8018 | val_acc: 0.7759 | lr: 0.001000
+2026-05-29 23:05:16 | INFO     | amc.training | Epoch   33 | loss: 0.2427 | acc: 0.8941 | val_loss: 0.5795 | val_acc: 0.8072 | lr: 0.001000
+2026-05-29 23:10:37 | INFO     | amc.training | Epoch   34 | loss: 0.2403 | acc: 0.8955 | val_loss: 0.7865 | val_acc: 0.7735 | lr: 0.001000
+2026-05-29 23:16:39 | INFO     | amc.training | Epoch   35 | loss: 0.2401 | acc: 0.8975 | val_loss: 0.7094 | val_acc: 0.7898 | lr: 0.001000
+2026-05-29 23:17:49 | INFO     | amc.training | Epoch   36 | loss: 0.2337 | acc: 0.8997 | val_loss: 0.5635 | val_acc: 0.8110 | lr: 0.001000
+2026-05-29 23:18:58 | INFO     | amc.training | Epoch   37 | loss: 0.2360 | acc: 0.8986 | val_loss: 0.5881 | val_acc: 0.8104 | lr: 0.001000
+2026-05-29 23:20:05 | INFO     | amc.training | Epoch   38 | loss: 0.2312 | acc: 0.9001 | val_loss: 0.6101 | val_acc: 0.8016 | lr: 0.001000
+2026-05-29 23:22:00 | INFO     | amc.training | Epoch   39 | loss: 0.2306 | acc: 0.9000 | val_loss: 0.5014 | val_acc: 0.8279 | lr: 0.001000
+2026-05-29 23:24:07 | INFO     | amc.training | Epoch   40 | loss: 0.2294 | acc: 0.9014 | val_loss: 0.5919 | val_acc: 0.8131 | lr: 0.001000
+2026-05-29 23:26:06 | INFO     | amc.training | Epoch   41 | loss: 0.2288 | acc: 0.9023 | val_loss: 0.7144 | val_acc: 0.7818 | lr: 0.001000
+2026-05-29 23:28:05 | INFO     | amc.training | Epoch   42 | loss: 0.2273 | acc: 0.9029 | val_loss: 0.4843 | val_acc: 0.8253 | lr: 0.001000
+2026-05-29 23:30:04 | INFO     | amc.training | Epoch   43 | loss: 0.2245 | acc: 0.9031 | val_loss: 0.6116 | val_acc: 0.8099 | lr: 0.001000
+2026-05-29 23:31:20 | INFO     | amc.training | Epoch   44 | loss: 0.2242 | acc: 0.9042 | val_loss: 0.4621 | val_acc: 0.8327 | lr: 0.001000
+2026-05-29 23:35:50 | INFO     | amc.training | Epoch   45 | loss: 0.2214 | acc: 0.9052 | val_loss: 0.4977 | val_acc: 0.8279 | lr: 0.001000
+2026-05-29 23:37:29 | INFO     | amc.training | Epoch   46 | loss: 0.2228 | acc: 0.9053 | val_loss: 0.4063 | val_acc: 0.8493 | lr: 0.001000
+2026-05-29 23:38:34 | INFO     | amc.training | Epoch   47 | loss: 0.2188 | acc: 0.9062 | val_loss: 0.5116 | val_acc: 0.8270 | lr: 0.001000
+2026-05-29 23:39:37 | INFO     | amc.training | Epoch   48 | loss: 0.2189 | acc: 0.9059 | val_loss: 0.4541 | val_acc: 0.8429 | lr: 0.001000
+2026-05-29 23:40:36 | INFO     | amc.training | Epoch   49 | loss: 0.2200 | acc: 0.9063 | val_loss: 0.4813 | val_acc: 0.8330 | lr: 0.001000
+2026-05-29 23:41:32 | INFO     | amc.training | Epoch   50 | loss: 0.2171 | acc: 0.9066 | val_loss: 0.4382 | val_acc: 0.8508 | lr: 0.001000
+2026-05-29 23:43:47 | INFO     | amc.training | Epoch   51 | loss: 0.2135 | acc: 0.9089 | val_loss: 0.5719 | val_acc: 0.8170 | lr: 0.001000
+2026-05-29 23:45:20 | INFO     | amc.training | Epoch   52 | loss: 0.2126 | acc: 0.9086 | val_loss: 0.4895 | val_acc: 0.8350 | lr: 0.001000
+2026-05-29 23:46:34 | INFO     | amc.training | Epoch   53 | loss: 0.2156 | acc: 0.9088 | val_loss: 0.4280 | val_acc: 0.8446 | lr: 0.000500
+2026-05-29 23:47:40 | INFO     | amc.training | Epoch   54 | loss: 0.2053 | acc: 0.9130 | val_loss: 0.4485 | val_acc: 0.8370 | lr: 0.000500
+2026-05-29 23:48:46 | INFO     | amc.training | Epoch   55 | loss: 0.2014 | acc: 0.9139 | val_loss: 0.5090 | val_acc: 0.8264 | lr: 0.000500
+2026-05-29 23:49:52 | INFO     | amc.training | Epoch   56 | loss: 0.2002 | acc: 0.9149 | val_loss: 0.5692 | val_acc: 0.8218 | lr: 0.000500
+2026-05-29 23:50:55 | INFO     | amc.training | Epoch   57 | loss: 0.1977 | acc: 0.9152 | val_loss: 0.5367 | val_acc: 0.8382 | lr: 0.000500
+2026-05-29 23:51:58 | INFO     | amc.training | Epoch   58 | loss: 0.1969 | acc: 0.9158 | val_loss: 0.4854 | val_acc: 0.8388 | lr: 0.000500
+2026-05-29 23:53:31 | INFO     | amc.training | Epoch   59 | loss: 0.1956 | acc: 0.9170 | val_loss: 0.4416 | val_acc: 0.8494 | lr: 0.000500
+2026-05-29 23:55:38 | INFO     | amc.training | Epoch   60 | loss: 0.1942 | acc: 0.9171 | val_loss: 0.4264 | val_acc: 0.8468 | lr: 0.000250
+2026-05-29 23:55:38 | INFO     | amc.training | Training complete. Best val_accuracy: 0.8508

@@ -1,0 +1,52 @@
+2026-05-28 13:51:38 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 13:51:38 | INFO     | amc.pipeline |   Automatic Modulation Classifier — AMC_Classifier v1.0.0
+2026-05-28 13:51:38 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 13:51:38 | INFO     | amc.pipeline | Step 1/5 — Loading raw dataset ...
+2026-05-28 14:30:12 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 14:30:12 | INFO     | amc.pipeline |   Automatic Modulation Classifier — AMC_Classifier v1.0.0
+2026-05-28 14:30:12 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 14:30:12 | INFO     | amc.pipeline | Step 1/5 — Loading raw dataset ...
+2026-05-28 14:32:25 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 14:32:25 | INFO     | amc.pipeline |   Automatic Modulation Classifier — AMC_Classifier v1.0.0
+2026-05-28 14:32:25 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 14:32:25 | INFO     | amc.pipeline | Step 1/5 — Loading raw dataset ...
+2026-05-28 14:38:31 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 14:38:31 | INFO     | amc.pipeline |   Automatic Modulation Classifier — AMC_Classifier v1.0.0
+2026-05-28 14:38:31 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 14:38:31 | INFO     | amc.pipeline | Step 1/5 — Loading raw dataset ...
+2026-05-28 14:40:39 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 14:40:39 | INFO     | amc.pipeline |   Automatic Modulation Classifier — AMC_Classifier v1.0.0
+2026-05-28 14:40:39 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 14:40:39 | INFO     | amc.pipeline | Step 1/5 — Loading raw dataset ...
+2026-05-28 14:41:49 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 14:41:49 | INFO     | amc.pipeline |   Automatic Modulation Classifier — AMC_Classifier v1.0.0
+2026-05-28 14:41:49 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 14:41:49 | INFO     | amc.pipeline | Step 1/5 — Loading raw dataset ...
+2026-05-28 14:41:50 | INFO     | amc.pipeline | Step 2/5 — Preprocessing & splitting ...
+2026-05-28 14:41:54 | INFO     | amc.pipeline | Step 3/5 — Building model ...
+2026-05-28 14:41:55 | INFO     | amc.pipeline | Step 4/5 — Training ...
+2026-05-28 16:29:47 | INFO     | amc.pipeline | Step 5/5 — Evaluating ...
+2026-05-28 16:29:47 | INFO     | amc.pipeline | Loaded best weights from checkpoints/best_model.keras
+2026-05-28 16:30:02 | INFO     | amc.pipeline | ======================================================================
+2026-05-28 16:30:02 | INFO     | amc.pipeline |   Pipeline complete in 108.2 minutes
+2026-05-28 16:30:02 | INFO     | amc.pipeline |   Final Test Accuracy: 56.22%
+2026-05-28 16:30:02 | INFO     | amc.pipeline |   Model saved to:      checkpoints/best_model.keras
+2026-05-28 16:30:02 | INFO     | amc.pipeline |   Plots saved to:      results/plots/
+2026-05-28 16:30:02 | INFO     | amc.pipeline |   Report saved to:     results/reports/
+2026-05-28 16:30:02 | INFO     | amc.pipeline | ======================================================================
+2026-05-29 22:27:45 | INFO     | amc.pipeline | ======================================================================
+2026-05-29 22:27:45 | INFO     | amc.pipeline |   Automatic Modulation Classifier — AMC_Classifier v1.0.0
+2026-05-29 22:27:45 | INFO     | amc.pipeline | ======================================================================
+2026-05-29 22:27:45 | INFO     | amc.pipeline | Step 1/5 — Loading raw dataset ...
+2026-05-29 22:27:45 | INFO     | amc.pipeline | Step 2/5 — Preprocessing & splitting ...
+2026-05-29 22:27:47 | INFO     | amc.pipeline | Step 3/5 — Building model ...
+2026-05-29 22:27:49 | INFO     | amc.pipeline | Step 4/5 — Training ...
+2026-05-29 23:55:38 | INFO     | amc.pipeline | Step 5/5 — Evaluating ...
+2026-05-29 23:55:38 | INFO     | amc.pipeline | Loaded best weights from checkpoints/best_model.keras
+2026-05-29 23:56:00 | INFO     | amc.pipeline | ======================================================================
+2026-05-29 23:56:00 | INFO     | amc.pipeline |   Pipeline complete in 88.3 minutes
+2026-05-29 23:56:00 | INFO     | amc.pipeline |   Final Test Accuracy: 85.55%
+2026-05-29 23:56:00 | INFO     | amc.pipeline |   Model saved to:      checkpoints/best_model.keras
+2026-05-29 23:56:00 | INFO     | amc.pipeline |   Plots saved to:      results/plots/
+2026-05-29 23:56:00 | INFO     | amc.pipeline |   Report saved to:     results/reports/
+2026-05-29 23:56:00 | INFO     | amc.pipeline | ======================================================================
